@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badan Pengelola Perbatasan Daerah - Kabupaten Keerom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0b3d91; /* Biru Pemerintahan */
+            --secondary-color: #fbd305; /* Kuning Aksen */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.85rem;
+            padding: 5px 0;
+        }
+        /* Navbar */
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        .navbar-brand span {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            line-height: 1.2;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: #333;
+            margin-right: 10px;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(11, 61, 145, 0.7), rgba(11, 61, 145, 0.7)), url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        /* Layanan / Pilar Section */
+        .service-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        /* Sambutan Section */
+        .sambutan-section {
+            background-color: white;
+            padding: 60px 0;
+        }
+        .sambutan-img {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 300px;
+        }
+        /* Berita Section */
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Struktur Animasi Geser Otomatis (Marquee) */
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 20px 0;
+        }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            gap: 24px;
+            animation: scroll-left 35s linear infinite; 
+        }
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        .instansi-item {
+            width: 260px;
+            flex-shrink: 0;
+        }
+        .instansi-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease-in-out;
+        }
+        .instansi-box:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+        .instansi-logo {
+            max-height: 65px;
+            max-width: 100%;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+        .instansi-link {
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+        }
+        .instansi-link:hover {
+            color: var(--primary-color);
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* CSS Logo Kabupaten Keerom Floating */
+        .floating-logo-keerom {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .floating-logo-keerom img {
+            height: 55px;
+            width: 55px;
+            object-fit: contain;
+        }
+        .floating-logo-keerom:hover {
+            transform: scale(1.1);
+            background: #ffffff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        .footer-bottom {
+            background-color: #072a66;
+            padding: 15px 0;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <div>
+                <i class="fas fa-map-marker-alt me-2"></i> Kabupaten Keerom, Provinsi Papua
+            </div>
+            <div>
+                <i class="fas fa-envelope me-2"></i> info@bppd.keeromkab.go.id
+                <i class="fas fa-phone ms-3 me-2"></i> (0967) XXXXXXX
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="PROJECT%20-%20BPPD%20-%20assets/Lambang_Kabupaten_Keerom.png" alt="Logo Keerom">
+                <span>BADAN PENGELOLA PERBATASAN DAERAH<br><small class="text-muted">KABUPATEN KEEROM</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="profilDropdown" role="button" data-bs-toggle="dropdown">Profil</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Sejarah Singkat</a></li>
+                            <li><a class="dropdown-item" href="#">Visi & Misi</a></li>
+                            <li><a class="dropdown-item" href="#">Struktur Organisasi</a></li>
+                            <li><a class="dropdown-item" href="#">Tugas & Fungsi</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#">Program Kerja</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Informasi Publik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Laporan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Standar Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Regulasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1>Selamat Datang di Portal Resmi</h1>
+            <h3>Badan Pengelola Perbatasan Daerah Kabupaten Keerom</h3>
+            <p class="lead mt-4">"Membangun Perbatasan, Menjaga Kedaulatan, Mensejahteraan Masyarakat"</p>
+            <a href="#profil" class="btn btn-warning btn-lg mt-3 fw-bold">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <section id="profil" class="sambutan-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    <img src="https://via.placeholder.com/300x400" alt="Foto Kepala Badan" class="sambutan-img">
+                    <h5 class="mt-3 fw-bold">Nama Kepala Badan</h5>
+                    <p class="text-muted">Kepala BPPD Kab. Keerom</p>
+                </div>
+                <div class="col-md-8">
+                    <h2 class="section-title">Sambutan Kepala Badan</h2>
+                    <p><i>Salam Sejahtera bagi kita semua,</i></p>
+                    <p>Puji syukur kita panjatkan kehadirat Tuhan Yang Maha Esa. Selamat datang di website resmi Badan Pengelola Perbatasan Daerah (BPPD) Kabupaten Keerom. Website ini dibangun sebagai wujud komitmen kami dalam mewujudkan transparansi informasi publik dan mendekatkan pelayanan kepada masyarakat, khususnya masyarakat di kawasan perbatasan negara.</p>
+                    <p>Kabupaten Keerom yang berbatasan langsung dengan negara tetangga Papua Nugini (PNG) memiliki potensi strategis. Melalui portal ini, kami menyajikan berbagai informasi terkait kebijakan, program kerja, pembangunan infrastruktur perbatasan, serta kerjasama luar negeri yang terus kami sinergikan dengan Pemerintah Provinsi Papua dan Pemerintah Pusat.</p>
+                    <p>Mari bersama-sama kita majukan wilayah perbatasan Keerom sebagai beranda terdepan NKRI yang aman, damai, dan sejahtera.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Fokus & Program Kerja</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-road"></i>
+                        <h5>Infrastruktur Perbatasan</h5>
+                        <p class="text-muted">Koordinasi percepatan pembangunan jalan, jembatan, dan fasilitas umum di wilayah garis batas negara.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-handshake"></i>
+                        <h5>Kerjasama Bilateral</h5>
+                        <p class="text-muted">Pengembangan hubungan sosial ekonomi, budaya, dan keamanan lintas batas dengan negara tetangga.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-users"></i>
+                        <h5>Pemberdayaan Masyarakat</h5>
+                        <p class="text-muted">Peningkatan kesejahteraan ekonomi masyarakat lokal di beranda terdepan negara (Kawasan Perbatasan).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title mb-0">Berita Terkini</h2>
+                <a href="#" class="btn btn-outline-primary btn-sm">Lihat Semua Berita</a>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card news-card h-100 shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1541888081622-38668400f913?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Berita 1">
+                        <div class="card-body">
+                            <small class="text-muted"><i class="far fa-calendar-alt"></i> 15 Mei 2026</small>
+                            <h5 class="card-title mt-2"><a href="#" class="text-dark text-decoration-none">Rapat Koordinasi Pembangunan Lintas Batas di Skouw-Wutung</a></h5>
+                            <p class="card-text text-muted">BPPD Kab. Keerom mengikuti rapat koordinasi bersama Pemprov Papua terkait tata ruang wilayah perbatasan...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card news-card h-100 shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Berita 2">
+                        <div class="card-body">
+                            <small class="text-muted"><i class="far fa-calendar-alt"></i> 10 Mei 2026</small>
+                            <h5 class="card-title mt-2"><a href="#" class="text-dark text-decoration-none">Penyaluran Bantuan Sembako untuk Warga di Garis Batas</a></h5>
+                            <p class="card-text text-muted">Pemerintah Kabupaten Keerom mendistribusikan bantuan kebutuhan pokok bagi warga di distrik perbatasan...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card news-card h-100 shadow-sm border-0">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" class="card-img-top" alt="Berita 3">
+                        <div class="card-body">
+                            <small class="text-muted"><i class="far fa-calendar-alt"></i> 02 Mei 2026</small>
+                            <h5 class="card-title mt-2"><a href="#" class="text-dark text-decoration-none">Tinjauan Penertiban Patok Batas Negara RI-PNG</a></h5>
+                            <p class="card-text text-muted">Tim gabungan TNI dan Badan Pengelola Perbatasan melakukan patroli pengecekan patok batas negara di wilayah Keerom...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white border-top">
+        <div class="container-fluid px-0">
+            <div class="text-center mb-4">
+                <h2 class="section-title">Instansi Terkait</h2>
+            </div>
+            
+            <div class="marquee-container">
+                <div class="marquee-content">
+                    
+                    <div class="instansi-item">
+                        <a href="https://kemendagri.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=KEMENDAGRI" alt="Kemendagri" class="instansi-logo">
+                                <span>1. Kemendagri</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://bnpp.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=BNPP" alt="BNPP" class="instansi-logo">
+                                <span>2. BNPP</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://www.papua.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Pemprov+Papua" alt="Pemprov Papua" class="instansi-logo">
+                                <span>3. Pemerintah Provinsi Papua</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://keeromkab.go.id/v6/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="PROJECT%20-%20BPPD%20-%20assets/Lambang_Kabupaten_Keerom.png" alt="Pemkab Keerom" class="instansi-logo">
+                                <span>4. Pemerintah Kabupaten Keerom</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://bcjayapura.beacukai.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Bea+Cukai" alt="Bea Cukai" class="instansi-logo">
+                                <span>5. Bea & Cukai Jayapura</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://kanimjayapura.kemenkumham.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Imigrasi" alt="Imigrasi" class="instansi-logo">
+                                <span>6. Imigrasi Jayapura</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://karantinaindonesia.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Karantina" alt="Karantina" class="instansi-logo">
+                                <span>7. Badan Karantina Indonesia Papua</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <div class="instansi-box">
+                            <div class="d-flex justify-content-center gap-3 mb-2">
+                                <a href="https://kodam17cenderawasih-tniad.mil.id/" target="_blank">
+                                    <img src="https://via.placeholder.com/150x150?text=TNI" alt="TNI" class="instansi-logo" style="max-height: 45px; margin-bottom: 0;">
+                                </a>
+                                <a href="https://papua.polri.go.id/" target="_blank">
+                                    <img src="https://via.placeholder.com/150x150?text=POLRI" alt="POLRI" class="instansi-logo" style="max-height: 45px; margin-bottom: 0;">
+                                </a>
+                            </div>
+                            <span class="small fw-semibold text-muted">8. Security : TNI & POLRI</span>
+                        </div>
+                    </div>
+
+                    <div class="instansi-item">
+                        <a href="https://kemendagri.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=KEMENDAGRI" alt="Kemendagri" class="instansi-logo">
+                                <span>1. Kemendagri</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://bnpp.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=BNPP" alt="BNPP" class="instansi-logo">
+                                <span>2. BNPP</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://www.papua.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Pemprov+Papua" alt="Pemprov Papua" class="instansi-logo">
+                                <span>3. Pemerintah Provinsi Papua</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://keeromkab.go.id/v6/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="PROJECT%20-%20BPPD%20-%20assets/Lambang_Kabupaten_Keerom.png" alt="Pemkab Keerom" class="instansi-logo">
+                                <span>4. Pemerintah Kabupaten Keerom</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://bcjayapura.beacukai.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Bea+Cukai" alt="Bea Cukai" class="instansi-logo">
+                                <span>5. Bea & Cukai Jayapura</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://kanimjayapura.kemenkumham.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Imigrasi" alt="Imigrasi" class="instansi-logo">
+                                <span>6. Imigrasi Jayapura</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <a href="https://karantinaindonesia.go.id/" target="_blank" class="instansi-link">
+                            <div class="instansi-box">
+                                <img src="https://via.placeholder.com/150x150?text=Karantina" alt="Karantina" class="instansi-logo">
+                                <span>7. Badan Karantina Indonesia Papua</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="instansi-item">
+                        <div class="instansi-box">
+                            <div class="d-flex justify-content-center gap-3 mb-2">
+                                <a href="https://kodam17cenderawasih-tniad.mil.id/" target="_blank">
+                                    <img src="https://via.placeholder.com/150x150?text=TNI" alt="TNI" class="instansi-logo" style="max-height: 45px; margin-bottom: 0;">
+                                </a>
+                                <a href="https://papua.polri.go.id/" target="_blank">
+                                    <img src="https://via.placeholder.com/150x150?text=POLRI" alt="POLRI" class="instansi-logo" style="max-height: 45px; margin-bottom: 0;">
+                                </a>
+                            </div>
+                            <span class="small fw-semibold text-muted">8. Security : TNI & POLRI</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">BPPD Kabupaten Keerom</h5>
+                    <p>Badan Pengelola Perbatasan Daerah bertugas menyelenggarakan kebijakan pengelolaan wilayah perbatasan negara dan mendorong percepatan pembangunan di Kabupaten Keerom.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Tautan Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-angle-right me-2"></i> <a href="https://keeromkab.go.id/v6/" target="_blank">Profil Pemerintah Kab. Keerom</a></li>
+                        <li><i class="fas fa-angle-right me-2"></i> <a href="https://bnpp.go.id/" target="_blank">Badan Nasional Pengelola Perbatasan (BNPP)</a></li>
+                        <li><i class="fas fa-angle-right me-2"></i> <a href="https://www.papua.go.id/" target="_blank">Pemprov Papua</a></li>
+                        <li><i class="fas fa-angle-right me-2"></i> <a href="#">Regulasi & Produk Hukum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Hubungi Kami</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Kompleks Perkantoran Pemkab Keerom, Arso, Kabupaten Keerom, Papua</p>
+                    <p><i class="fas fa-phone me-2"></i> Telp: (0967) XXXXXXX</p>
+                    <p><i class="fas fa-envelope me-2"></i> Email: info@bppd.keeromkab.go.id</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                &copy; 2026 Badan Pengelola Perbatasan Daerah Kabupaten Keerom. Hak Cipta Dilindungi Undang-Undang.
+            </div>
+        </div>
+    </footer>
+
+    <a href="index.html" class="floating-logo-keerom" title="Kembali ke Beranda">
+        <img src="PROJECT%20-%20BPPD%20-%20assets/Lambang_Kabupaten_Keerom.png" alt="Logo Keerom">
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
